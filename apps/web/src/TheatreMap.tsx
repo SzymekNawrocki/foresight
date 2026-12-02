@@ -91,6 +91,21 @@ export function TheatreMap({
                 </g>
               );
             })}
+            {/* Below md the Thread chips would cover the map, so it draws them as diamonds on their
+                leader lines; the lists under the map carry the names and links. */}
+            <g aria-hidden className="md:hidden">
+              {markers.map((m) => (
+                <rect
+                  key={m.id}
+                  x={m.x - 6}
+                  y={m.y - 6}
+                  width={12}
+                  height={12}
+                  transform={`rotate(45 ${m.x} ${m.y})`}
+                  className={m.hot ? "fill-critical" : m.newEvents ? "fill-amber" : "fill-faint"}
+                />
+              ))}
+            </g>
           </svg>
 
           <h2 id={id} className="label absolute top-3 left-5 text-fg">

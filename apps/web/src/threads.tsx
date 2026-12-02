@@ -33,7 +33,7 @@ function ThreadCard({ thread, code }: { thread: ListedThread; code?: string | un
   return (
     <article className="flex h-full flex-col gap-2 frame p-3 hover:frame-strong">
       <p className="data flex gap-2 text-xs text-faint">
-        {code && <span className={thread.newEvents > 0 ? "font-semibold text-amber" : "font-semibold"}>{code}</span>}
+        {code && <span className={`shrink-0 font-semibold ${thread.newEvents > 0 ? "text-amber" : ""}`}>{code}</span>}
         <span className="truncate">{thread.regions.map((r) => REGION_LABEL[r]).join(" · ") || "bez Regionu"}</span>
       </p>
       <div className="flex flex-wrap items-start gap-2">
@@ -78,7 +78,7 @@ function ThreadCard({ thread, code }: { thread: ListedThread; code?: string | un
 
 export function ThreadGrid({ threads, label, codes }: { threads: ListedThread[]; label: string; codes?: Map<string, string> }) {
   return (
-    <ul aria-label={label} className="grid gap-2 sm:grid-cols-2 xl:grid-cols-3">
+    <ul aria-label={label} className="grid grid-cols-1 gap-2 sm:grid-cols-2 xl:grid-cols-3">
       {threads.map((t) => (
         <li key={t.id}>
           <ThreadCard thread={t} code={codes?.get(t.id)} />

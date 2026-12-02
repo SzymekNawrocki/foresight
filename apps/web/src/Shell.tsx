@@ -1,6 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { Link, Outlet } from "@tanstack/react-router";
-import { TriangleAlert } from "lucide-react";
+import { Inbox, type LucideIcon, Radar, Rows3, TriangleAlert, Waypoints } from "lucide-react";
 import type { ReactNode } from "react";
 import { fetchHealth } from "./api.js";
 import { AuthButton } from "./auth-ui.js";
@@ -38,13 +38,31 @@ function Freshness() {
   );
 }
 
-const navLink =
-  "flex min-h-11 items-center gap-2 px-3 py-1.5 font-display text-lg font-semibold tracking-[0.06em] uppercase text-muted md:min-h-0 no-underline hover:bg-hover hover:text-fg hover:no-underline";
-const navActive = { className: "bg-amber-wash text-amber hover:text-amber" };
+// One nav for both sizes: from md a row of tabs in the header, below md a command bar fixed to
+// the bottom of the screen, under the thumb. The active tab gets an amber chamfered notch on top.
+const navLink = [
+  "relative flex items-center gap-2 font-display font-semibold tracking-[0.06em] uppercase text-muted no-underline hover:text-fg hover:no-underline",
+  "max-md:h-tabbar max-md:flex-col max-md:justify-center max-md:gap-1 max-md:text-xs",
+  "max-md:before:absolute max-md:before:inset-x-5 max-md:before:top-0 max-md:before:h-[3px] max-md:before:[clip-path:polygon(0_0,100%_0,calc(100%-3px)_100%,3px_100%)]",
+  "data-[status=active]:text-amber data-[status=active]:hover:text-amber max-md:data-[status=active]:before:bg-amber",
+  "md:px-3 md:py-1.5 md:text-lg md:hover:bg-hover",
+].join(" ");
+const navActive = { className: "md:bg-amber-wash" };
 
-function NavItem({ to, exact, children }: { to: "/" | "/threads" | "/stream" | "/inbox"; exact?: boolean; children: ReactNode }) {
+function NavItem({
+  to,
+  exact,
+  icon: Icon,
+  children,
+}: {
+  to: "/" | "/threads" | "/stream" | "/inbox";
+  exact?: boolean;
+  icon: LucideIcon;
+  children: ReactNode;
+}) {
   return (
     <Link to={to} className={navLink} activeProps={navActive} activeOptions={{ exact: exact ?? false }}>
+      <Icon aria-hidden className="size-5 md:hidden" strokeWidth={1.75} />
       {children}
     </Link>
   );
@@ -57,9 +75,13 @@ function InboxNavItem() {
   if (!token) return null;
   const count = proposals.data?.proposals.length ?? 0;
   return (
-    <NavItem to="/inbox">
+    <NavItem to="/inbox" icon={Inbox}>
       Skrzynka
-      {count > 0 && <span className="data bg-amber px-1.5 text-xs leading-5 font-semibold text-bg">{count}</span>}
+      {count > 0 && (
+        <span className="data bg-amber px-1.5 text-xs leading-5 font-semibold text-bg max-md:absolute max-md:top-1.5 max-md:left-1/2 max-md:ml-1.5 max-md:leading-4">
+          {count}
+        </span>
+      )}
     </NavItem>
   );
 }
@@ -67,28 +89,37 @@ function InboxNavItem() {
 export function Shell() {
   return (
     <TooltipProvider>
-      <div className="mx-auto min-h-screen max-w-7xl px-4 pb-16">
-        <header className="flex flex-wrap items-center gap-x-6 gap-y-3 border-b border-border py-3">
+      <div className="mx-auto min-h-screen max-w-7xl px-4 pb-16 max-md:clear-tabbar">
+        <header className="flex flex-wrap items-center gap-x-6 gap-y-1.5 border-b border-border py-3 max-md:pt-2 max-md:pb-2.5">
           <Link to="/" className="flex items-center gap-2 no-underline hover:no-underline">
             <span className="size-2.5 rotate-45 bg-amber" aria-hidden />
             <span className="font-display text-xl font-semibold tracking-[0.12em] text-fg">FORESIGHT</span>
           </Link>
-          <nav aria-label="Główne" className="flex flex-wrap gap-1">
-            <NavItem to="/" exact>
+          <nav
+            aria-label="Główne"
+            className="flex gap-1 max-md:fixed max-md:inset-x-0 max-md:bottom-0 max-md:z-30 max-md:grid max-md:auto-cols-fr max-md:grid-flow-col max-md:gap-0 max-md:border-t max-md:border-border-strong max-md:bg-surface max-md:pb-[env(safe-area-inset-bottom)]"
+          >
+            <NavItem to="/" exact icon={Radar}>
               Radar
             </NavItem>
-            <NavItem to="/threads">Wątki</NavItem>
-            <NavItem to="/stream">Strumień</NavItem>
+            <NavItem to="/threads" icon={Waypoints}>
+              Wątki
+            </NavItem>
+            <NavItem to="/stream" icon={Rows3}>
+              Strumień
+            </NavItem>
             <InboxNavItem />
           </nav>
-          <div className="ml-auto flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-muted">
-            <Freshness />
+          <div className="order-last flex w-full flex-wrap items-center gap-x-4 gap-y-1 text-sm text-muted max-md:text-xs md:order-none md:ml-auto md:w-auto">
             <LinkStatus />
+            <Freshness />
+          </div>
+          <div className="ml-auto md:ml-0">
             <AuthButton />
           </div>
         </header>
 
-        <main className="pt-6">
+        <main className="pt-6 max-md:pt-5">
           <Outlet />
         </main>
 
