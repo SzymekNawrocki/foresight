@@ -138,6 +138,19 @@ describe("Stream", () => {
     );
   });
 
+  it("on a phone, keeps the filters in a sheet that says how many Events they leave", async () => {
+    const router = renderStream("/stream?topic=cyber");
+
+    fireEvent.click(await screen.findByRole("button", { name: "Filtry, ustawione: 1" }));
+    const sheet = within(await screen.findByRole("dialog", { name: "Filtry" }));
+    fireEvent.click(within(sheet.getByRole("group", { name: "Tematy" })).getByRole("button", { name: "Kosmos" }));
+    await waitFor(() => expect(router.state.location.search).toEqual({ topic: "cyber,space" }));
+
+    fireEvent.click(sheet.getByRole("button", { name: "Pokaż 3 Zdarzenia" }));
+    await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
+    expect(listed()).toEqual([camera.title, launch.title, leak.title]);
+  });
+
   it("says what to do when nothing matches", async () => {
     const router = renderStream("/stream?region=north-america&weight=3");
 

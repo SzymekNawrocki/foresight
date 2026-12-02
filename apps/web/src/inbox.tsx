@@ -134,7 +134,7 @@ function Inbox() {
           {error}
         </p>
       )}
-      <div role="status" aria-label="Powiadomienie" className="fixed inset-x-4 bottom-4 z-20 flex justify-center">
+      <div role="status" aria-label="Powiadomienie" className="fixed inset-x-4 bottom-4 z-20 flex justify-center max-md:above-tabbar">
         {rejected && (
           <div className="frame frame-sm frame-raised frame-strong flex items-center gap-3 py-1.5 pr-1.5 pl-4">
             <span>{`Odrzucono: ${rejected.proposal.thread.name}`}</span>

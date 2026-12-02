@@ -78,6 +78,9 @@
   --font-display: "Barlow Condensed", "Barlow", ui-sans-serif, sans-serif;
   --font-mono: "JetBrains Mono Variable", ui-monospace, monospace;
 
+  /* Dolny pasek dowodzenia na telefonie (poniżej md): wysokość bez strefy gestów systemu. */
+  --spacing-tabbar: 3.75rem;
+
   --shadow-*: initial;
   --default-transition-duration: 150ms;
   --default-transition-timing-function: cubic-bezier(0, 0, 0.2, 1);
@@ -208,6 +211,30 @@
 }
 @utility tag-topic {
   @apply border-dashed;
+}
+
+/* Odstęp na dolny pasek i strefę gestów (iPhone): treść i powiadomienia kończą się nad nim. */
+@utility clear-tabbar {
+  padding-bottom: calc(var(--spacing-tabbar) + env(safe-area-inset-bottom) + 2rem);
+}
+@utility above-tabbar {
+  bottom: calc(var(--spacing-tabbar) + env(safe-area-inset-bottom) + 0.75rem);
+}
+
+/* Pasek przewijany w poziomie palcem, bez widocznego suwaka; krawędzie wchodzą pod margines strony. */
+@utility rail {
+  display: flex;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+  & > * {
+    flex: none;
+    scroll-snap-align: start;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

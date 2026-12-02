@@ -17,7 +17,7 @@ type ListedThread = ReturnType<typeof movedThreads>[number];
 
 function TopicBar({ counts }: { counts: Record<Topic, number> }) {
   return (
-    <nav aria-label="Tematy · 24 h" className="flex flex-wrap gap-2">
+    <nav aria-label="Tematy · 24 h" className="flex flex-wrap gap-2 max-md:-mx-4 max-md:rail max-md:flex-nowrap max-md:scroll-px-4 max-md:px-4">
       {Topic.options.map((t) => (
         <Link
           key={t}
